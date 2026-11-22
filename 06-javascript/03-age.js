@@ -1,4 +1,35 @@
 // Add your code here
+// Use the function expression `calculateAge` to calculate someone's age.
+
+const calculateAge = function calcAge(date){
+    const birthDate = new Date(date);
+    const today = new Date();
+
+        if (isNaN(birthDate.getTime())) {
+            return 'Error: Invalid date format'
+        }
+    
+    let age = today.getFullYear() - birthDate.getFullYear();
+    const monthsDiff = today.getMonth() - birthDate.getMonth();
+    const dayDiff = today.getDate() - birthDate.getDate();
+
+    if (monthsDiff < 0 || monthsDiff === 0 && dayDiff < 0) {
+        age--;
+    }
+
+    if (age === 1) {
+        return `You are ${age} year old`;
+    }
+    else if (age > 125) {
+        return `Are you sure you are more than 125 years old?`;
+    }
+    else if (age < 0) {
+        return `Error: Birth date cannot be in the future`;
+    }
+
+    return `You are ${age} years old`;
+}
+
 
 console.log(calculateAge('2000-07-01'));
 // You are 25 years old
