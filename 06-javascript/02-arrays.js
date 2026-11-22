@@ -22,6 +22,16 @@ const pokemons = [
 ];
 
 // Add your code here for: forEachPokemon
+// Use the function expression `forEachPokemon` to return the list of 
+// Pokémons with their number and type(s) in the format shown. Use the 
+// array method `forEach()` and string interpolation to create the output. 
+// The output should be formatted as shown below.
+
+const forEachPokemon = function logforEAchPokemon(){
+  pokemons.forEach((item) => { 
+    console.log(`#${item.id} ${item.name} - ${item.types.join(' / ')}`);
+    });
+}
 
 console.group('=========== forEachPokemon =========== ');
 console.log(forEachPokemon());
@@ -48,6 +58,20 @@ console.log(forEachPokemon());
 console.groupEnd();
 
 // Add your code here for: filterPokemons
+// Use the function expression `filterPokemons` to return an 
+// array of all the Pokémons of that type. The array should be 
+// sorted in alphabetical order. Use the array methods `filter()`,
+//  `sort()`, and `map()`.
+
+const filterPokemons = function(pokemonType){
+  const filteredPokemons = pokemons
+    .filter((pokemon_item) => pokemon_item.types.includes(pokemonType))
+    .map(pokemon_item => pokemon_item.name)
+    .sort()
+
+  return filteredPokemons;
+}
+
 
 console.group('=========== filterPokemons =========== ');
 console.log(filterPokemons('Fire'));
@@ -59,6 +83,29 @@ console.log(filterPokemons('Poison'));
 console.groupEnd();
 
 // Add your code here for: searchPokemons
+// Use the function expression `searchPokemons` to search based on
+//  the name of the Pokémon or its type. Use the array methods `filter()`
+//   and `includes()`. The search should be case-insensitive
+
+const searchPokemons = function searchEachPokemon(searchQuery){
+
+  const query = searchQuery.toLowerCase();
+
+  const results = pokemons.filter(pokemon_item => {
+
+    const searchName = pokemon_item.name.toLowerCase().includes(query);
+    const searchType = pokemon_item.types.some(pokemon_type => 
+      pokemon_type.toLowerCase().includes(query));
+
+    return searchName || searchType;
+  });
+
+  if (results.length === 0) {
+      return 'No Pokemon found'
+  }
+
+  return results;
+}
 
 console.group('=========== searchPokemons =========== ');
 console.log(searchPokemons('Wartortle'));
@@ -77,9 +124,24 @@ console.log(searchPokemons('bug'));
 console.groupEnd();
 
 // Add your code here for: reducePokemons
+// Use the function expression `reducePokemons` to return an object
+//  with the number of Pokémons of each type. Use the array method 
+//  `reduce()`.
+
+const reducePokemons = function reduceEachPokemon(){
+  const results = pokemons.reduce((accumulator, current) => {;
+    current.types.forEach((pokemon_type) => {
+      if (accumulator[pokemon_type]) accumulator[pokemon_type]++;
+      else accumulator[pokemon_type] = 1;
+    });
+
+    return accumulator;
+  }, {});
+  return results;
+}
 
 console.group('=========== reducePokemons =========== ');
-console.log(reducePokemons);
+console.log(reducePokemons());
 // {
 //   Grass: 3,
 //   Poison: 6,
